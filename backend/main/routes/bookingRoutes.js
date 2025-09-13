@@ -46,6 +46,7 @@ const {
   updatePaymentStatus,
   getAdminTripsWithBookingAndUserDetailsPaginated,
   completeBooking,
+  previewBooking
 
 } = require("../controllers/bookingController");
 const { protect, adminOnly, checkAgentStatus } = require("../middleware/authMiddleware");
@@ -61,4 +62,5 @@ router.post("/verify-qr", protect, checkAgentStatus, verifyBookingQR);
 router.put("/:bookingId/payment", protect, updatePaymentStatus);      // नए addition
 router.put("/:bookingId/complete", protect, completeBooking);          // नए addition
 router.get("/trips-booking-users", protect, getAdminTripsWithBookingAndUserDetailsPaginated);
+router.get("/preview", protect, previewBooking);
 module.exports = router;
